@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Club Members Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#001f0f,#003d1f,#006633);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+header{
+padding:30px;
+text-align:center;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.1);
+box-shadow:0 0 30px lime;
+}
+
+header h1{
+font-size:40px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.formbox{
+width:700px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 40px lime;
+}
+
+.formbox h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+input{
+width:100%;
+padding:15px;
+margin:15px 0;
+border:none;
+outline:none;
+border-radius:50px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:lime;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00ff88;
+}
+
+#admin{
+display:none;
+margin-top:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:10px;
+border:1px solid white;
+text-align:center;
+}
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:40px;
+background:rgba(255,255,255,.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🌿 ECO CLUB MEMBER REGISTRATION</h1>
+
+<h2>DAV PUBLIC SCHOOL NIT CAMPUS</h2>
+
+<h3>ADITYAPUR, JAMSHEDPUR, JHARKHAND</h3>
+
+<br>
+
+<h3>Under The Guidance Of</h3>
+
+<h2>MR. DHITESH SIR</h2>
+
+<br>
+
+<h3>Designed & Developed By</h3>
+
+<h2>AYUSH KUMAR NAVIK (X-A)</h2>
+
+</header>
+
+<div class="container">
+
+<div class="formbox">
+
+<h2>Register New Member</h2>
+
+<input id="name" placeholder="Name">
+
+<input id="class" placeholder="Class">
+
+<input id="roll" placeholder="Roll No">
+
+<input id="sec" placeholder="Section">
+
+<input id="adm" placeholder="Admission Number">
+
+<input id="phone" placeholder="Phone Number">
+
+<button onclick="saveData()">Register Member</button>
+
+<br><br>
+
+<button onclick="adminLogin()">Admin Panel</button>
+
+<div id="admin">
+
+<h2>Registered Members</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Class</th>
+<th>Roll</th>
+<th>Sec</th>
+<th>Adm No</th>
+<th>Phone</th>
+</tr>
+
+<tbody id="data"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h2>© 2026 DAV PUBLIC SCHOOL NIT CAMPUS ECO CLUB</h2>
+
+<h3>Officially Developed On Behalf Of DAV PUBLIC SCHOOL NIT CAMPUS, ADITYAPUR, JAMSHEDPUR, JHARKHAND</h3>
+
+<h3>Under The Guidance Of MR. DHITESH SIR</h3>
+
+<h2>Designed & Developed By AYUSH KUMAR NAVIK (X-A)</h2>
+
+</footer>
+
+<script>
+
+let members=[];
+
+function saveData(){
+
+let obj={
+
+name:document.getElementById("name").value,
+classs:document.getElementById("class").value,
+roll:document.getElementById("roll").value,
+sec:document.getElementById("sec").value,
+adm:document.getElementById("adm").value,
+phone:document.getElementById("phone").value
+
+};
+
+members.push(obj);
+
+alert("Member Registered Successfully");
+
+document.getElementById("name").value="";
+document.getElementById("class").value="";
+document.getElementById("roll").value="";
+document.getElementById("sec").value="";
+document.getElementById("adm").value="";
+document.getElementById("phone").value="";
+
+showData();
+
+}
+
+function adminLogin(){
+
+let pass=prompt("Enter Admin Password");
+
+if(pass=="2010"){
+
+document.getElementById("admin").style.display="block";
+
+}
+
+else{
+
+alert("Wrong Password");
+
+}
+
+}
+
+function showData(){
+
+let x="";
+
+for(let i=0;i<members.length;i++){
+
+x+=`
+
+<tr>
+
+<td>${members[i].name}</td>
+<td>${members[i].classs}</td>
+<td>${members[i].roll}</td>
+<td>${members[i].sec}</td>
+<td>${members[i].adm}</td>
+<td>${members[i].phone}</td>
+
+</tr>
+
+`;
+
+}
+
+document.getElementById("data").innerHTML=x;
+
+}
+
+</script>
+
+</body>
+</html>
